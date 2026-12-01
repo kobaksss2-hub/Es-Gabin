@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pesan Es Gabin Lumer — Racik & Checkout</title>
+  <meta name="theme-color" content="#FFF7EA" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.json?v=1" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <!-- Open Graph / Pratinjau Tautan WhatsApp -->
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Es Gabin Lumer" />
@@ -352,5 +357,12 @@
 
   <!-- Script Logika Halaman Pemesanan -->
   <script src="assets/pesan.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
 </body>
 </html>

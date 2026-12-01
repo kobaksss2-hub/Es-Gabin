@@ -1,0 +1,25 @@
+{
+  "name": "Es Gabin Lumer",
+  "short_name": "Es Gabin",
+  "description": "Camilan dingin, renyah di luar, lumer di dalam!",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF7EA",
+  "theme_color": "#FFF7EA",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

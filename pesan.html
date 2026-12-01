@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesan Es Gabin Lumer — Racik & Checkout</title>
+  <!-- Open Graph / Pratinjau Tautan WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Es Gabin Lumer" />
+  <meta property="og:url" content="https://gabin-ibeng.netlify.app/pesan.html" />
+  <meta property="og:title" content="Open PO Es Gabin Lumer ❄️ — Pesan Sebelum Kuota Habis!" />
+  <meta property="og:description" content="Pilih varian rasa favoritmu (Rp10.000/pcs), cek sisa kuota real-time, dan langsung konfirmasi lewat WhatsApp." />
+  <meta property="og:image" content="https://gabin-ibeng.netlify.app/assets/og-banner.jpg" />
+  <meta property="og:image:secure_url" content="https://gabin-ibeng.netlify.app/assets/og-banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- CSS Khusus Halaman Pemesanan -->
+  <link rel="stylesheet" href="assets/pesan.css" />
+</head>
+<body>
+
+  <!-- AURA LATAR BELAKANG DINAMIS (BERUBAH MENGIKUTI RASA) -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1" id="ambientOrb1"></div>
+    <div class="ambient-orb orb-2" id="ambientOrb2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- TOP NAVIGATION -->
+  <header class="top-header">
+    <div class="header-inner">
+      <a href="index.html" class="btn-back">
+        <span class="back-arrow">←</span>
+        <span>Beranda</span>
+      </a>
+
+      <!-- LOGO BRAND SVG ES GABIN LUMER -->
+      <a href="index.html" class="brand-logo-link" id="brandLogoWidget" title="Kembali ke Beranda">
+        <div class="brand-svg-badge" id="navLogoSvg"></div>
+        <div class="brand-wordmark">
+          <span class="brand-title">Es Gabin <strong>Lumer</strong></span>
+          <span class="brand-tagline">CRUNCHY &amp; COLD MELT</span>
+        </div>
+      </a>
+
+      <div class="status-pill" id="navStatusPill">
+        <span class="status-dot"></span>
+        <span id="navStatusText">Memuat Kuota...</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- BILAH KUOTA PO LIVE (PROGRESS BAR) -->
+  <section class="quota-strip-wrap">
+    <div class="quota-card">
+      <div class="quota-top">
+        <div class="quota-label-group">
+          <span class="quota-label" id="quotaTitle">❄️ Kuota Pre-Order Kloter Ini</span>
+          <button type="button" class="btn-refresh-quota" onclick="cekStatusDanKuotaPO(true)" title="Perbarui sisa kuota &amp; stok">↻</button>
+        </div>
+        <span class="quota-numbers" id="quotaNumbers">-- / 50 pcs</span>
+      </div>
+      <div class="quota-track">
+        <div class="quota-fill" id="quotaFill" style="width: 0%;"></div>
+      </div>
+      <div class="quota-sub" id="quotaSub">Menyinkronkan sisa stok per varian dengan catatan toko...</div>
+    </div>
+  </section>
+
+  <!-- BANNER PERINGATAN JIKA PO DITUTUP / PENUH -->
+  <div class="closed-alert-wrap">
+    <div class="closed-alert" id="poClosedBanner"></div>
+  </div>
+
+  <!-- NAVIGASI STEPPER MOBILE (HANYA TAMPIL DI LAYAR HP) -->
+  <div class="mobile-stepper-wrap">
+    <div class="mobile-stepper">
+      <button type="button" class="m-step active" id="mStepBtn1" onclick="pindahLangkahMobile(1)">
+        <span class="m-step-num">1</span>
+        <span>Racik Rasa</span>
+      </button>
+      <div class="m-step-line" id="mLine1"></div>
+      <button type="button" class="m-step" id="mStepBtn2" onclick="pindahLangkahMobile(2)">
+        <span class="m-step-num">2</span>
+        <span>Data &amp; Bayar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- WORKSPACE UTAMA (SPLIT VIEW DI DESKTOP, SLIDER DI MOBILE) -->
+  <main class="checkout-workspace">
+
+    <!-- KOLOM KIRI / LANGKAH 1: ETALASE RACIK RASA -->
+    <section class="panel-stage active-panel" id="panelStep1">
+      <div class="panel-header">
+        <div>
+          <span class="eyebrow">LANGKAH 1 DARI 2</span>
+          <h2>Pilih Varian Favoritmu</h2>
+        </div>
+        <button type="button" class="btn-clear" id="btnClearCart" onclick="resetKeranjang()">
+          ✕ Reset
+        </button>
+      </div>
+
+      <!-- Bilah Paket Cepat (Quick-Mix) -->
+      <div class="preset-scroller" id="presetScroller">
+        <button type="button" class="preset-chip" onclick="terapkanPaket('semua')">
+          ✨ Cobain Semua Varian
+        </button>
+        <button type="button" class="preset-chip" onclick="terapkanPaket('favorit')">
+          🔥 Paket Duet Favorit
+        </button>
+        <button type="button" class="preset-chip" onclick="terapkanPaket('segar')">
+          ❄️ Paket Duet Segar
+        </button>
+      </div>
+
+      <!-- Grid Kartu Menu 3D dengan Ilustrasi Gabin -->
+      <div class="menu-grid" id="menuContainer"></div>
+
+      <!-- Tombol Lanjut (Khusus Mobile) -->
+      <div class="mobile-next-wrap">
+        <button type="button" class="btn-next-step" id="btnNextToStep2" onclick="pindahLangkahMobile(2)" disabled>
+          Lanjut Isi Data Pembeli →
+        </button>
+      </div>
+    </section>
+
+    <!-- KOLOM KANAN / LANGKAH 2: STRUK DIGITAL LIVE & FORM CHECKOUT -->
+    <section class="panel-stage" id="panelStep2">
+      <button type="button" class="btn-mobile-prev" onclick="pindahLangkahMobile(1)">
+        ← Ubah Pilihan Rasa
+      </button>
+
+      <!-- TIKET STRUK DIGITAL REAL-TIME -->
+      <div class="live-receipt-card frost-card">
+        <div class="frost-rim" aria-hidden="true"></div>
+        <div class="receipt-top-edge"></div>
+        <div class="receipt-header">
+          <div class="receipt-brand-row">
+            <div class="receipt-mini-logo" id="receiptMiniLogo"></div>
+            <div>
+              <span class="receipt-tag">LIVE ORDER TICKET</span>
+              <h3>Ringkasan Pesanan</h3>
+            </div>
+          </div>
+          <span class="receipt-stamp" id="receiptStamp">COD TUNAI</span>
+        </div>
+
+        <div class="receipt-body" id="receiptItemsList">
+          <div class="receipt-empty">
+            <div class="empty-logo-ghost" id="emptyGhostLogo"></div>
+            <p>Belum ada Es Gabin dipilih.<br>Klik <strong>+ Tambah</strong> pada varian rasa!</p>
+          </div>
+        </div>
+
+        <div class="receipt-divider"></div>
+
+        <div class="receipt-footer">
+          <div class="receipt-meta">
+            <span>Total Item</span>
+            <strong id="receiptTotalQty">0 pcs</strong>
+          </div>
+          <div class="receipt-total-row">
+            <span>Total Bayar</span>
+            <strong class="rolling-price" id="receiptTotalPrice">Rp0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM DATA PEMBELI & PEMBAYARAN -->
+      <form id="orderForm" class="checkout-form-card" onsubmit="prosesPesanan(event)">
+        <div class="form-head">
+          <div>
+            <span class="eyebrow">LANGKAH 2 DARI 2</span>
+            <h3>Detail Pengantaran &amp; Bayar</h3>
+          </div>
+          <span class="auto-saved-pill" id="savedProfileBadge">✓ Data Tersimpan</span>
+        </div>
+
+        <div class="field-group">
+          <label for="inputNama">Nama Lengkap / Panggilan <span class="req">*</span></label>
+          <div class="input-box">
+            <span class="field-icon">👤</span>
+            <input type="text" id="inputNama" placeholder="Contoh: Restu Ramadhan" oninput="sinkronkanStruk()" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="inputLokasi">Lokasi Ketemuan / Kelas <span class="req">*</span></label>
+          <div class="input-box">
+            <span class="field-icon">📍</span>
+            <input type="text" id="inputLokasi" placeholder="Contoh: Kelas XII 11 / Shareloc WA" oninput="sinkronkanStruk()" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="inputReferensi">Kenal dari Siapa? <span class="req">*</span></label>
+          <div class="input-box">
+            <span class="field-icon">🤝</span>
+            <input type="text" id="inputReferensi" placeholder="Contoh: Teman sekelas Ibranie" oninput="sinkronkanStruk()" required />
+          </div>
+        </div>
+
+        <!-- PEMILIH METODE PEMBAYARAN VISUAL -->
+        <div class="field-group">
+          <label>Metode Pembayaran <span class="req">*</span></label>
+          <input type="hidden" id="inputBayar" value="Tunai saat Ketemu (COD)" />
+
+          <div class="pay-selector">
+            <button type="button" class="pay-tile active" data-val="Tunai saat Ketemu (COD)" data-stamp="COD TUNAI" onclick="pilihMetodeBayar(this)">
+              <span class="pay-tile-icon">💵</span>
+              <span class="pay-tile-name">Tunai (COD)</span>
+              <span class="pay-tile-desc">Bayar pas ketemu</span>
+            </button>
+
+            <button type="button" class="pay-tile" data-val="QRIS" data-stamp="SCAN QRIS" onclick="pilihMetodeBayar(this)">
+              <span class="pay-tile-icon">📱</span>
+              <span class="pay-tile-name">QRIS</span>
+              <span class="pay-tile-desc">Semua E-Wallet</span>
+            </button>
+
+            <button type="button" class="pay-tile" data-val="Transfer / E-Wallet" data-stamp="TRANSFER" onclick="pilihMetodeBayar(this)">
+              <span class="pay-tile-icon">🏦</span>
+              <span class="pay-tile-name">Transfer</span>
+              <span class="pay-tile-desc">DANA / GoPay</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- PANEL DETAIL QRIS / TRANSFER -->
+        <div class="payment-detail-panel" id="paymentDetailPanel"></div>
+
+        <div class="field-group">
+          <label for="inputCatatan">Catatan Tambahan (Opsional)</label>
+          <textarea id="inputCatatan" rows="2" placeholder=" "></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-order" id="btnSubmitOrder" disabled>
+          Pilih Varian Rasa Dulu
+        </button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- FLOATING CART BAR DI MOBILE (LANGKAH 1) -->
+  <div class="mobile-floating-bar" id="mobileFloatingBar">
+    <div class="m-bar-info" id="floatingCartTarget">
+      <span class="m-bar-qty" id="mBarQty">0 Es Gabin dipilih</span>
+      <strong class="m-bar-price" id="mBarPrice">Rp0</strong>
+    </div>
+    <button type="button" class="btn-m-proceed" id="btnMobileProceed" onclick="pindahLangkahMobile(2)" disabled>
+      Lanjut Checkout →
+    </button>
+  </div>
+
+  <!-- MODAL ZOOM QRIS -->
+  <div class="modal-backdrop" id="modalQrisZoom" onclick="tutupZoomQris()">
+    <div class="modal-dialog" onclick="event.stopPropagation()">
+      <h3>Scan Kode QRIS</h3>
+      <p>Pindai menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking:</p>
+      <div class="qris-zoom-frame">
+        <div class="laser-beam"></div>
+        <img src="qris.jpg" alt="Kode QRIS Full" />
+      </div>
+      <div class="modal-btn-row">
+        <a href="qris.jpg" download="QRIS-Es-Gabin-Lumer.jpg" class="btn-secondary-pill">⬇️ Simpan Gambar</a>
+        <button type="button" class="btn-secondary-pill" onclick="tutupZoomQris()">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAY ANIMASI PACKING ALUMINIUM FOIL SEBELUM KE WHATSAPP -->
+  <div class="packing-overlay" id="modalPackingAnim" data-phase="1" aria-live="polite" role="dialog" aria-modal="true" aria-label="Proses Pengemasan Es Gabin Lumer">
+    <div class="packing-card">
+      <div class="packing-mist" aria-hidden="true">
+        <span class="mist-cloud m1"></span>
+        <span class="mist-cloud m2"></span>
+      </div>
+
+      <div class="packing-top-bar">
+        <span class="packing-badge" id="packingStepBadge">❄️ TAHAP 1 / 3</span>
+        <span class="packing-qty-pill" id="packingQtyPill">0 pcs</span>
+      </div>
+
+      <!-- Panggung Visual Gabin Dinamis Sesuai Pesanan -->
+      <div class="packing-stage" id="packingStage"></div>
+
+      <!-- Stempel Tercatat -->
+      <div class="packing-recorded-stamp" id="packingRecordedStamp">
+        <span class="stamp-check">✅</span>
+        <div>
+          <strong>PESANAN TERCATAT!</strong>
+          <small>Kuota &amp; stok varian otomatis diperbarui</small>
+        </div>
+      </div>
+
+      <div class="packing-status-copy">
+        <h3 id="packingTitle">Menyiapkan Es Gabin Pilihanmu...</h3>
+        <p id="packingDesc">Meracik varian rasa sesuai pesananmu</p>
+      </div>
+
+      <!-- Indikator Progres 3 Tahap -->
+      <div class="packing-progress-steps">
+        <div class="p-step active" id="pStep1">
+          <span class="p-step-dot">1</span>
+          <span>Siapkan Rasa</span>
+        </div>
+        <div class="p-step-line" id="pLine1"></div>
+        <div class="p-step" id="pStep2">
+          <span class="p-step-dot">2</span>
+          <span>Bungkus Foil</span>
+        </div>
+        <div class="p-step-line" id="pLine2"></div>
+        <div class="p-step" id="pStep3">
+          <span class="p-step-dot">3</span>
+          <span>Tercatat &amp; WA</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI PESANAN BERHASIL -->
+  <div class="modal-backdrop" id="modalSukses">
+    <div class="modal-dialog">
+      <div class="success-badge-anim">✅</div>
+      <h3>Pesanan Tercatat!</h3>
+      <p>Pesananmu sudah otomatis tersimpan di sistem dan kuota serta stok varian telah diperbarui. Lanjutkan konfirmasi ke WhatsApp:</p>
+
+      <div class="final-ticket-box" id="finalTicketSummary"></div>
+
+      <a id="linkWaManual" href="#" target="_blank" class="btn-wa-primary">
+        💬 Kirim ke WhatsApp Penjual
+      </a>
+
+      <div class="modal-links">
+        <button type="button" id="btnCopyReceipt" onclick="salinTeksPesanan()">Salin Format Pesanan</button>
+        <span>•</span>
+        <button type="button" onclick="tutupModalSukses()">Pesan Lagi</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Script Logika Halaman Pemesanan -->
+  <script src="assets/pesan.js"></script>
+</body>
+</html>

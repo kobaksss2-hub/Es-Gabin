@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Es Gabin Lumer — Renyah & Dingin Menyegarkan!</title>
+  <!-- Open Graph / Pratinjau Tautan WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Es Gabin Lumer" />
+  <meta property="og:url" content="https://gabin-ibeng.netlify.app/" />
+  <meta property="og:title" content="Es Gabin Lumer ❄️🥪 — Camilan Dingin, Renyah & Lumer!" />
+  <meta property="og:description" content="Biskuit gabin renyah dengan isian fla dingin lumer: Milky Mango, Cookies & Cream, Matcha Greentea, dan Strawberry. Cek kuota & pesan sekarang!" />
+  <meta property="og:image" content="https://gabin-ibeng.netlify.app/assets/og-banner.jpg" />
+  <meta property="og:image:secure_url" content="https://gabin-ibeng.netlify.app/assets/og-banner.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/base.css" />
+  <link rel="stylesheet" href="assets/home.css" />
+</head>
+<body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  
+
+  <!-- NAVBAR -->
+  <header class="nav" id="navbar">
+    <div class="wrap nav-in">
+      <a href="#" class="brand" aria-label="Es Gabin Lumer — kembali ke atas">
+        <span class="brand-mark" id="brandMark"></span>
+        <span>Es Gabin <em>Lumer</em></span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#lapisan-produk">Kenapa Harus Coba?</a>
+        <a href="#menu">Varian Rasa</a>
+        <a href="#cara-pesan">Cara Pesan</a>
+      </nav>
+
+      <a href="pesan.html" class="btn btn-ice btn-sm frost-btn">Pesan Sekarang <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="snow" data-snow="18" aria-hidden="true"></div>
+
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="pill load" style="--d:0ms"><span class="live"></span>OPEN PO • CAMILAN SEGAR GABIN ICE</div>
+
+          <h1 class="hero-title">
+            <span class="line"><span class="word" style="--i:0">Renyah</span> <span class="word" style="--i:1">di</span> <span class="word" style="--i:2">Luar,</span></span>
+            <span class="line">
+              <span class="accent">
+                <span class="word w-ice" style="--i:3">Lumer</span> <span class="word w-ice" style="--i:4">Dingin</span>
+                <svg class="drip-line" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M4 10C50 2 90 18 150 9s100-5 146 1"/>
+                  <circle cx="74" cy="24" r="5" style="animation-delay:1.7s"/>
+                  <circle cx="196" cy="27" r="6.5" style="animation-delay:1.9s"/>
+                </svg>
+              </span>
+            </span>
+            <span class="line"><span class="word w-biscuit" style="--i:5">di</span> <span class="word w-biscuit" style="--i:6">Dalam!</span></span>
+          </h1>
+
+          <p class="lead load" style="--d:520ms">
+            Camilan penyelamat pas lagi main atau cuaca lagi terik. Biskuit gabin gurih dengan isian fla buah &amp; krim dingin melimpah, <span id="heroLeadPriceWrap">harga mulai <strong id="heroLeadPrice">Rp10.000</strong></span> per pcs!
+          </p>
+
+          <div class="hero-cta load" style="--d:640ms">
+            <a href="pesan.html" class="btn btn-ice shine frost-btn">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.2l2.3 11.2a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.1L21 8H6.2"/><circle cx="10" cy="20" r="1.3"/><circle cx="17" cy="20" r="1.3"/></g></svg>
+              Pesan Sekarang
+            </a>
+            <a href="#menu" class="btn btn-ghost">Lihat 4 Varian Rasa</a>
+          </div>
+
+          <ul class="checks load" style="--d:760ms" id="heroChecks">
+            <li data-icon="check">Bisa COD Sekitar Cibubur</li>
+            <li data-icon="check">Support QRIS</li>
+            <li data-icon="check">Fresh Dibuat Tiap Hari</li>
+          </ul>
+        </div>
+
+        <!-- Kartu visual produk interaktif -->
+        <div class="hero-visual load" style="--d:300ms">
+          <div class="hero-stage" id="heroStage">
+            <div class="stage-disc" aria-hidden="true"></div>
+            <!-- Efek Kabut Dingin & Embun Es -->
+            <div class="frost-mist-aura" id="heroFrostMist" aria-hidden="true">
+              <span class="mist-cloud m1"></span>
+              <span class="mist-cloud m2"></span>
+              <span class="mist-cloud m3"></span>
+            </div>
+            <svg class="rotor" viewBox="0 0 400 400" aria-hidden="true">
+              <defs><path id="rotorPath" d="M200 200m-176 0a176 176 0 1 1 352 0a176 176 0 1 1-352 0"/></defs>
+              <text><textPath id="rotorTextPath" href="#rotorPath" textLength="1100" lengthAdjust="spacing">MILKY MANGO • RP10.000 / PCS ✱ FRESH DIBUAT TIAP HARI ✱ MILKY MANGO • RP10.000 / PCS ✱ FRESH DIBUAT TIAP HARI ✱</textPath></text>
+            </svg>
+            <div class="cube c1" aria-hidden="true"><span></span></div>
+            <div class="cube c2" aria-hidden="true"><span></span></div>
+            <div class="cube c3" aria-hidden="true"><span></span></div>
+            <div class="stage-gabin" id="heroGabin"></div>
+            <span class="stage-badge" id="previewBadge"><span id="previewBadgeIcon"></span><span id="previewBadgeText">Gabin Ice No. 1</span></span>
+          </div>
+
+          <div class="preview-panel frost-card">
+            <div class="frost-rim" aria-hidden="true"></div>
+            <div class="chips" id="flavorChips" role="tablist" aria-label="Pilih rasa untuk dilihat"></div>
+            <div class="preview-text" id="previewText" aria-live="polite">
+              <h2 id="previewTitle">Es Gabin Milky Mango</h2>
+              <p id="previewDesc">Lembutnya isian mangga dingin yang manis dan segar. Sekali gigit bikin nagih!</p>
+            </div>
+            <div class="preview-foot">
+              <div>
+                <div class="preview-foot-top">
+                  <small id="previewPriceLabel">Harga Milky Mango</small>
+                  <span class="preview-stock-pill" id="previewStockPill"></span>
+                </div>
+                <span class="price" id="previewPriceVal">Rp10.000 <span>/ pcs</span></span>
+              </div>
+              <a id="previewOrderLink" href="pesan.html?rasa=mangga" class="btn btn-choco btn-sm frost-btn">Order Ini <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PITA BERJALAN -->
+    <div class="bands" aria-hidden="true">
+      <div class="band band-b"><div class="band-track" data-items="Milky Mango|Cookies & Cream|Matcha Greentea|Strawberry"></div></div>
+      <div class="band band-a"><div class="band-track" id="priceMarqueeTrack" data-items="Renyah|Lumer|Dingin|Mulai Rp10.000 / pcs|COD sekitar Cibubur|Support QRIS|Fresh tiap hari"></div></div>
+    </div>
+
+    <!-- =====================================================================
+     SECTION: BEDAH 3 LAPISAN PRODUK (INTERAKTIF & PRESISI)
+     ===================================================================== -->
+    <section id="lapisan-produk" class="gl-anatomy-section">
+      <div class="gl-anatomy-container">
+        <div class="gl-anatomy-header gl-anim-reveal">
+          <div class="gl-eyebrow-pill">
+            <span class="gl-eyebrow-dot"></span>
+            <span>RAHASIA 3 LAPISAN KENIKMATAN</span>
+          </div>
+          <h2 class="gl-anatomy-title">
+            Diracik Berlapis untuk Sensasi <br />
+            <span>Lumer, Renyah &amp; Dingin Terjaga</span>
+          </h2>
+          <p class="gl-anatomy-desc">
+            Klik atau geser kartu di bawah untuk melihat bagaimana Es Gabin Lumer dirakit dan dikemas khusus sebelum diantar ke rumahmu.
+          </p>
+        </div>
+
+        <div class="gl-anatomy-grid">
+          <!-- KOLOM KIRI: PANGGUNG VISUAL BIRU ES -->
+          <div class="gl-stage-wrapper gl-anim-reveal" style="--stagger: 80ms;">
+            <div class="gl-stage-card frost-card" id="glStageCard" data-active-step="1" tabindex="0" role="region" aria-label="Peraga 3 Lapisan Es Gabin Lumer">
+              <div class="gl-stage-spotlight" id="glStageSpotlight" aria-hidden="true"></div>
+
+              <!-- Uap Dingin Halus di Panggung 3 Lapisan -->
+              <div class="frost-mist-aura is-stage" aria-hidden="true">
+                <span class="mist-cloud m1"></span>
+                <span class="mist-cloud m2"></span>
+              </div>
+
+              <div class="gl-snow-layer" id="glSnowLayer" aria-hidden="true"></div>
+
+              <svg class="gl-bg-snowflake" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                <path d="M50 4V96M4 50H96M17 17L83 83M83 17L17 83M50 4L38 16M50 4L62 16M50 96L38 84M50 96L62 84M4 50L16 38M4 50L16 62M96 50L84 38M96 50L84 62" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+
+              <div class="gl-particle-layer" id="glParticleLayer" aria-hidden="true"></div>
+
+              <div class="gl-stage-topbar">
+                <span class="gl-step-indicator" id="glStageBadgeStep">LAPISAN 01 / 03</span>
+                <div class="gl-topbar-right">
+                  <span class="gl-tap-hint" aria-hidden="true">Ketuk / Geser</span>
+                  <span class="gl-status-chip" id="glStageBadgeTemp">❄️ Daleman Lumer</span>
+                </div>
+              </div>
+
+              <div class="gl-visual-arena" id="glVisualArena">
+                <svg class="gl-product-svg" id="glProductSvg" viewBox="0 0 340 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="glGradIceCream" x1="45" y1="95" x2="295" y2="165" gradientUnits="userSpaceOnUse">
+                      <stop id="glIceStop1" offset="0%" stop-color="#FFFFFF"/>
+                      <stop id="glIceStop2" offset="70%" stop-color="#F0F9FF"/>
+                      <stop id="glIceStop3" offset="100%" stop-color="#BAE6FD"/>
+                    </linearGradient>
+
+                    <linearGradient id="glGradFoilMetal" x1="25" y1="22" x2="315" y2="220" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#F8FAFC"/>
+                      <stop offset="25%" stop-color="#CBD5E1"/>
+                      <stop offset="50%" stop-color="#FFFFFF"/>
+                      <stop offset="75%" stop-color="#94A3B8"/>
+                      <stop offset="100%" stop-color="#E2E8F0"/>
+                    </linearGradient>
+
+                    <clipPath id="glFoilClip">
+                      <rect x="28" y="24" width="284" height="194" rx="22"/>
+                    </clipPath>
+                  </defs>
+
+                  <ellipse class="gl-svg-shadow" cx="170" cy="224" rx="124" ry="12" fill="#063557" opacity="0.34"/>
+
+                  <g transform="rotate(-7 170 124)">
+                    <g class="gl-svg-part gl-part-biscuit-bottom">
+                      <rect x="44" y="146" width="252" height="46" rx="13" fill="#BF7226"/>
+                      <rect x="44" y="146" width="252" height="13" rx="6.5" fill="#D58A36"/>
+                    </g>
+
+                    <g class="gl-svg-part gl-part-ice-core">
+                      <path class="gl-drip-anim" style="animation-delay: 0s;" d="M76 132h18v24a9 9 0 0 1-18 0z" fill="url(#glGradIceCream)"/>
+                      <path class="gl-drip-anim" style="animation-delay: 0.35s;" d="M118 132h18v36a9 9 0 0 1-18 0z" fill="url(#glGradIceCream)"/>
+                      <path class="gl-drip-anim" style="animation-delay: 0.7s;" d="M161 132h18v18a9 9 0 0 1-18 0z" fill="url(#glGradIceCream)"/>
+                      <path class="gl-drip-anim" style="animation-delay: 1.05s;" d="M203 132h18v33a9 9 0 0 1-18 0z" fill="url(#glGradIceCream)"/>
+                      <path class="gl-drip-anim" style="animation-delay: 1.4s;" d="M246 132h18v26a9 9 0 0 1-18 0z" fill="url(#glGradIceCream)"/>
+
+                      <rect x="47" y="102" width="246" height="42" rx="14" fill="url(#glGradIceCream)"/>
+
+                      <g id="glSvgCrumbs" fill="#3B2A24" opacity="0">
+                        <rect x="68" y="112" width="8" height="6" rx="2" transform="rotate(-15 68 112)"/>
+                        <rect x="104" y="122" width="9" height="6" rx="2" transform="rotate(20 104 122)"/>
+                        <rect x="142" y="111" width="7" height="6" rx="2" transform="rotate(-8 142 111)"/>
+                        <rect x="182" y="124" width="9" height="6" rx="2" transform="rotate(14 182 124)"/>
+                        <rect x="220" y="113" width="8" height="6" rx="2" transform="rotate(-22 220 113)"/>
+                        <rect x="256" y="121" width="8" height="6" rx="2" transform="rotate(12 256 121)"/>
+                      </g>
+
+                      <rect x="58" y="107" width="224" height="7" rx="3.5" fill="#FFFFFF" opacity="0.65"/>
+                    </g>
+
+                    <g class="gl-svg-part gl-part-biscuit-top">
+                      <rect x="44" y="74" width="252" height="40" rx="13" fill="#C77B2C"/>
+                      <rect x="44" y="28" width="252" height="72" rx="17" fill="#EDB463"/>
+                      <rect x="44" y="28" width="252" height="72" rx="17" fill="none" stroke="#F7CB86" stroke-width="2.5" opacity="0.85"/>
+                      <g fill="#B5671E" opacity="0.6">
+                        <circle cx="72" cy="48" r="3.6"/><circle cx="104.5" cy="48" r="3.6"/><circle cx="137" cy="48" r="3.6"/><circle cx="169.5" cy="48" r="3.6"/><circle cx="202" cy="48" r="3.6"/><circle cx="234.5" cy="48" r="3.6"/><circle cx="267" cy="48" r="3.6"/>
+                        <circle cx="72" cy="64" r="3.6"/><circle cx="104.5" cy="64" r="3.6"/><circle cx="137" cy="64" r="3.6"/><circle cx="169.5" cy="64" r="3.6"/><circle cx="202" cy="64" r="3.6"/><circle cx="234.5" cy="64" r="3.6"/><circle cx="267" cy="64" r="3.6"/>
+                        <circle cx="72" cy="80" r="3.6"/><circle cx="104.5" cy="80" r="3.6"/><circle cx="137" cy="80" r="3.6"/><circle cx="169.5" cy="80" r="3.6"/><circle cx="202" cy="80" r="3.6"/><circle cx="234.5" cy="80" r="3.6"/><circle cx="267" cy="80" r="3.6"/>
+                      </g>
+                      <path d="M64 38h86" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round" opacity="0.42"/>
+                    </g>
+                  </g>
+
+                  <g fill="#FFFFFF">
+                    <path class="gl-svg-spark-1" d="M294 16c1 7.5 4 12 16 16-12 4-15 8.5-16 16-1-7.5-4-12-16-16 12-4 15-8.5 16-16z"/>
+                    <path class="gl-svg-spark-2" d="M36 18c.6 4.5 2.4 7.2 9.5 9.5-7.1 2.3-8.9 5-9.5 9.5-.6-4.5-2.4-7.2-9.5-9.5 7.1-2.3 8.9-5 9.5-9.5z" opacity="0.85"/>
+                  </g>
+
+                  <g class="gl-svg-part gl-part-foil-wrap">
+                    <g transform="rotate(-4 170 122)">
+                      <rect x="28" y="24" width="284" height="194" rx="22" fill="url(#glGradFoilMetal)" stroke="#FFFFFF" stroke-width="3"/>
+                      <path d="M28 44 H312 M28 198 H312" stroke="#94A3B8" stroke-width="2.5" stroke-dasharray="6 4"/>
+                      <path d="M36 34 H304 M36 208 H304" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="3 5"/>
+                      <rect x="64" y="62" width="212" height="118" rx="18" fill="#94A3B8" opacity="0.16"/>
+                      <g clip-path="url(#glFoilClip)">
+                        <rect class="gl-foil-sheen-bar" x="-100" y="10" width="80" height="240" transform="rotate(22 170 122)" fill="#FFFFFF" opacity="0.65"/>
+                      </g>
+                      <rect x="92" y="92" width="156" height="58" rx="14" fill="#0284C7" stroke="#FFFFFF" stroke-width="2.5"/>
+                      <text x="170" y="117" text-anchor="middle" fill="#FFFFFF" font-size="13" font-weight="800" font-family="Plus Jakarta Sans, sans-serif">ES GABIN LUMER</text>
+                      <text x="170" y="136" text-anchor="middle" fill="#E0F2FE" font-size="9.8" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">❄️ ALUMINIUM FOIL SEALED</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="gl-stage-footer">
+                <div class="gl-footer-top-row">
+                  <div class="gl-glass-pill">
+                    <span id="glStagePillIcon">🍦</span>
+                    <span id="glStagePillText">Lapisan Inti • Tebal &amp; Lembut</span>
+                  </div>
+
+                  <div class="gl-flavor-swatches" id="glFlavorSwatches" title="Coba ganti warna & cek harga serta stok varian">
+                    <button type="button" class="gl-swatch active" data-flavor="original" style="--sw-color:#FFFFFF;" aria-label="Semua Varian"></button>
+                    <button type="button" class="gl-swatch" data-flavor="mangga" style="--sw-color:#F7B538;" aria-label="Milky Mango"></button>
+                    <button type="button" class="gl-swatch" data-flavor="Cookies&Cream" style="--sw-color:#3B2A24;" aria-label="Cookies & Cream"></button>
+                    <button type="button" class="gl-swatch" data-flavor="matcha" style="--sw-color:#9DC265;" aria-label="Matcha Greentea"></button>
+                    <button type="button" class="gl-swatch" data-flavor="Strawberry" style="--sw-color:#F38BA4;" aria-label="Strawberry"></button>
+                  </div>
+                </div>
+
+                <h3 class="gl-stage-title" id="glStageTitle">Daleman Ice Gabin Tebal &amp; Lumer</h3>
+                <p class="gl-stage-caption" id="glStageDesc">
+                  Isian fla es krim dingin yang padat dan melimpah di bagian dalam—langsung lumer lembut saat menyentuh lidah.
+                </p>
+              </div>
+
+              <div class="gl-stage-segments" id="glStageSegments" role="tablist" aria-label="Pilih lapisan produk">
+                <button type="button" class="gl-seg active" data-step="1" aria-label="Lapisan 1: Daleman Lumer"><span class="gl-seg-fill" id="glSegFill1"></span></button>
+                <button type="button" class="gl-seg" data-step="2" aria-label="Lapisan 2: Gabin Renyah"><span class="gl-seg-fill" id="glSegFill2"></span></button>
+                <button type="button" class="gl-seg" data-step="3" aria-label="Lapisan 3: Aluminium Foil"><span class="gl-seg-fill" id="glSegFill3"></span></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- KOLOM KANAN: INFO HARGA & PENGANTARAN -->
+          <div class="gl-steps-list gl-anim-reveal" style="--stagger: 160ms;">
+            <div class="gl-bottom-perks">
+              <div class="gl-price-card">
+                <div class="gl-price-left">
+                  <div class="gl-price-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <ellipse cx="12" cy="7" rx="7" ry="3"/>
+                      <path d="M5 7v5c0 1.7 3.1 3 7 3s7-1.3 7-3V7M5 12v5c0 1.7 3.1 3 7 3s7-1.3 7-3v-5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong id="glPriceTitle">Harga Spesial Tiap Varian</strong>
+                    <span id="glPriceSubtitle">Klik bulatan warna di kiri untuk cek harga &amp; stok per varian rasa.</span>
+                  </div>
+                </div>
+                <div class="gl-price-tag">
+                  <span class="gl-price-amount" id="glPriceAmount">Rp10.000</span>
+                  <span class="gl-price-unit" id="glPriceUnit">PER PCS</span>
+                </div>
+              </div>
+
+              <div class="gl-delivery-strip">
+                <div class="gl-delivery-info">
+                  <div class="gl-delivery-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="5.5" cy="17.5" r="2.5"/>
+                      <circle cx="18.5" cy="17.5" r="2.5"/>
+                      <path d="M8 17.5h7l2.5-6.5H14l-1.5-3H9"/>
+                      <path d="M5.5 15l2.5-4h4.5"/>
+                      <path d="M14.5 6h2.5l1.5 5"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <strong>Siap Antar ke Rumahmu (Sekitaran Cibubur)</strong>
+                    <span>Dikemas aluminium foil supaya dingin tetap terjaga sampai tujuan.</span>
+                  </div>
+                </div>
+                <a href="pesan.html" class="gl-delivery-cta frost-btn">Pesan Sekarang →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU -->
+    <section id="menu" class="sec sec-menu">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow biscuit">Daftar Menu</span>
+            <h2 class="h2">Pilih Varian Favoritmu</h2>
+          </div>
+          <a href="pesan.html" class="link-arrow">Langsung ke form pemesanan <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+        <div class="dots" id="menuDots" aria-hidden="true"></div>
+        <p class="swipe-hint">Geser untuk lihat rasa lain <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+      </div>
+    </section>
+
+    <!-- CARA PESAN -->
+    <section id="cara-pesan" class="sec">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div>
+            <span class="eyebrow">Gampang Banget</span>
+            <h2 class="h2">3 Langkah Cara Pemesanan</h2>
+          </div>
+        </div>
+
+        <ol class="steps" id="steps">
+          <span class="steps-line" aria-hidden="true"></span>
+          <li class="step reveal" style="--d:0ms">
+            <div class="step-num">1<span data-icon="cart"></span></div>
+            <div>
+              <h3>Pilih Rasa &amp; Isi Data</h3>
+              <p>Klik tombol pesan, tentukan jumlah rasa, lalu isi nama dan lokasi ketemuan.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d:160ms">
+            <div class="step-num">2<span data-icon="chat"></span></div>
+            <div>
+              <h3>Kirim Konfirmasi WA</h3>
+              <p>Pesanan otomatis tercatat dan langsung diarahkan ke chat WhatsApp.</p>
+            </div>
+          </li>
+          <li class="step reveal" style="--d:320ms">
+            <div class="step-num">3<span data-icon="qr"></span></div>
+            <div>
+              <h3>Ambil &amp; Bayar</h3>
+              <p>Es Gabin siap diantar sesuai kesepakatan. Bisa bayar tunai atau QRIS!</p>
+            </div>
+          </li>
+        </ol>
+
+        <!-- BANNER AJAKAN PESAN -->
+        <div class="cta reveal">
+          <div class="snow" data-snow="14" aria-hidden="true"></div>
+          <div>
+            <h2>Jangan Sampai Kehabisan Stok Hari Ini!</h2>
+            <p>Stok dibuat terbatas setiap hari biar tetap fresh dan dingin maksimal. Yuk amankan pesananmu sekarang!</p>
+            <a href="pesan.html" class="btn btn-white shine frost-btn">Mulai Pesan Es Gabin <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <div class="cta-art" id="ctaArt" aria-hidden="true">
+            <span class="cta-sticker" id="ctaSticker"><small style="margin:0 0 2px">MULAI</small>10rb</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer-in">
+      <a href="#" class="brand"><span class="brand-mark" id="brandMarkFoot"></span><span>Es Gabin <em>Lumer</em></span></a>
+      <p>Camilan Segar Pelajar • Pre-Order &amp; Siap Anter Sekitaran Cibubur</p>
+    </div>
+  </footer>
+
+  <script src="assets/gabin.js"></script>
+  <script>
+    (function () {
+      const { MENU, svg, icon, vars, applyVars, rupiah, rollOdometerText, snow, reveal, burstCrumbs } = GABIN;
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+      document.querySelectorAll("[data-icon]").forEach((el) => {
+        el.insertAdjacentHTML("afterbegin", icon(el.dataset.icon));
+      });
+
+      ["brandMark", "brandMarkFoot"].forEach((id) => {
+        document.getElementById(id).innerHTML = svg({ drip: false, sparkle: false, label: "Logo Es Gabin Lumer" });
+      });
+
+      document.querySelectorAll("[data-snow]").forEach((el) => snow(el, Number(el.dataset.snow)));
+
+      // 1. Preview rasa interaktif di hero (harga & stok per varian ikut berubah!)
+      const hero = document.getElementById("hero");
+      const stage = document.getElementById("heroStage");
+      const heroGabin = document.getElementById("heroGabin");
+      const chipsWrap = document.getElementById("flavorChips");
+      const badge = document.getElementById("previewBadge");
+      const previewText = document.getElementById("previewText");
+      const rotorTextPath = document.getElementById("rotorTextPath");
+      const DURASI = 4200;
+      let aktif = -1;
+
+      heroGabin.innerHTML = `<div class="floater">${svg({ label: "Ilustrasi Es Gabin Lumer" })}</div>`;
+      let chips = [];
+
+      window.renderHeroChipsBeranda = function () {
+        chipsWrap.innerHTML = MENU.map((f, i) => `
+          <button type="button" class="chip" role="tab" aria-selected="false" data-i="${i}" style="--c:${f.deep};--dur:${DURASI}ms">
+            ${icon(f.ikon)}<span class="lbl">${f.chip}</span><span class="chip-bar"></span>
+          </button>`).join("");
+        chips = [...chipsWrap.querySelectorAll(".chip")];
+
+        chips.forEach((chip) => {
+          chip.addEventListener("click", (e) => gantiPreview(Number(chip.dataset.i), { klikEvent: e }));
+          chip.querySelector(".chip-bar").addEventListener("animationend", () => {
+            if (!reduced && chip.classList.contains("on")) gantiPreview((aktif + 1) % MENU.length);
+          });
+        });
+
+        if (aktif >= 0) {
+          gantiPreview(0, { awal: false });
+        }
+      };
+
+      window.renderHeroChipsBeranda();
+
+      function restartAnim(el, cls) {
+        el.classList.remove(cls);
+        void el.offsetWidth;
+        el.classList.add(cls);
+      }
+
+      window.updatePreviewStockUI = function (f) {
+        const stockPill = document.getElementById("previewStockPill");
+        const orderLink = document.getElementById("previewOrderLink");
+        const isPoOpen = GABIN.poState ? GABIN.poState.isOpen : true;
+        const habis = typeof f.stok === "number" && f.stok <= 0;
+
+        if (stockPill) {
+          stockPill.classList.remove("is-low", "is-out");
+          if (isPoOpen && typeof f.stok === "number") {
+            if (f.stok <= 0) {
+              stockPill.textContent = "Stok Habis";
+              stockPill.classList.add("is-out");
+            } else if (f.stok <= 5) {
+              stockPill.textContent = `🔥 Sisa ${f.stok} pcs`;
+              stockPill.classList.add("is-low");
+            } else {
+              stockPill.textContent = `Sisa ${f.stok} pcs`;
+            }
+          } else {
+            stockPill.textContent = "";
+          }
+        }
+
+        if (orderLink) {
+          orderLink.dataset.soldOut = habis ? "true" : "false";
+          if (!isPoOpen) {
+            orderLink.style.setProperty("--b-bg", "#DC2626");
+            orderLink.style.setProperty("--b-edge", "#991B1B");
+            orderLink.style.color = "#FFFFFF";
+            orderLink.innerHTML = "🔒 PO Ditutup";
+          } else if (habis) {
+            orderLink.style.setProperty("--b-bg", "#991B1B");
+            orderLink.style.setProperty("--b-edge", "#7F1D1D");
+            orderLink.style.color = "#FFFFFF";
+            orderLink.innerHTML = "Stok Habis";
+          } else {
+            orderLink.style.removeProperty("--b-bg");
+            orderLink.style.removeProperty("--b-edge");
+            orderLink.style.removeProperty("color");
+            orderLink.innerHTML = `Order Ini <svg class="ico ico-arrow" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+          }
+        }
+      };
+
+      function gantiPreview(index, { awal = false, klikEvent = null } = {}) {
+        const f = MENU[index];
+        aktif = index;
+        applyVars(hero, f);
+        applyVars(document.body, f);
+
+        chips.forEach((c, i) => {
+          c.classList.remove("on");
+          c.setAttribute("aria-selected", i === index ? "true" : "false");
+        });
+        void chips[index].offsetWidth;
+        chips[index].classList.add("on");
+
+        const semuaSama = new Set(MENU.map((m) => Number(m.harga))).size === 1;
+        const lblEl = document.getElementById("previewPriceLabel");
+        const valEl = document.getElementById("previewPriceVal");
+        if (lblEl) {
+          lblEl.textContent = semuaSama ? "Harga Semua Rasa" : `Harga ${f.pendek}`;
+        }
+        if (valEl) {
+          rollOdometerText(valEl, rupiah(f.harga), {
+            suffix: " <span>/ pcs</span>",
+            animate: !awal
+          });
+          if (!awal) restartAnim(valEl, "price-roll-anim");
+        }
+
+        window.updatePreviewStockUI(f);
+
+        if (rotorTextPath) {
+          const segmen = `${f.pendek.toUpperCase()} • ${rupiah(f.harga).toUpperCase()} / PCS ✱ FRESH DIBUAT TIAP HARI ✱ `;
+          rotorTextPath.textContent = segmen + segmen;
+        }
+
+        if (awal) return;
+
+        document.getElementById("previewTitle").textContent = f.nama;
+        document.getElementById("previewDesc").textContent = f.deskripsi;
+        document.getElementById("previewOrderLink").href = `pesan.html?rasa=${encodeURIComponent(f.id)}`;
+        document.getElementById("previewBadgeIcon").innerHTML = icon(f.ikon);
+        document.getElementById("previewBadgeText").textContent = f.badge;
+        restartAnim(previewText, "swap");
+        restartAnim(badge, "swap");
+        restartAnim(heroGabin, "bump");
+
+        if (klikEvent && typeof burstCrumbs === "function") {
+          burstCrumbs(klikEvent.clientX, klikEvent.clientY, f, 12);
+        }
+      }
+
+      document.getElementById("previewBadgeIcon").innerHTML = icon("spark");
+      gantiPreview(0, { awal: true });
+      if (reduced) hero.classList.add("paused");
+
+      const visual = document.querySelector(".hero-visual");
+      visual.addEventListener("pointerenter", () => hero.classList.add("paused"));
+      visual.addEventListener("pointerleave", () => { if (!reduced) hero.classList.remove("paused"); });
+      visual.addEventListener("focusin", () => hero.classList.add("paused"));
+      visual.addEventListener("focusout", () => { if (!reduced) hero.classList.remove("paused"); });
+
+      if (finePointer && !reduced) {
+        hero.addEventListener("pointermove", (e) => {
+          const r = hero.getBoundingClientRect();
+          const dx = (e.clientX - r.left) / r.width - 0.5;
+          const dy = (e.clientY - r.top) / r.height - 0.5;
+          stage.style.setProperty("--px", (dx * 22).toFixed(1) + "px");
+          stage.style.setProperty("--py", (dy * 18).toFixed(1) + "px");
+        });
+        hero.addEventListener("pointerleave", () => {
+          stage.style.setProperty("--px", "0px");
+          stage.style.setProperty("--py", "0px");
+        });
+      }
+
+      // 2. Pita berjalan
+      const snowIco = icon("snow");
+      document.querySelectorAll(".band-track").forEach((track) => {
+        const items = track.dataset.items.split("|");
+        const set = items.map((t, i) => `<span class="${i % 2 ? "o" : ""}">${t}</span>${snowIco}`).join("");
+        const half = set.repeat(Math.max(2, Math.ceil(12 / items.length)));
+        track.innerHTML = half + half;
+      });
+
+      // 3. Ilustrasi CTA + Stiker Harga Dinamis
+      const ctaArt = document.getElementById("ctaArt");
+      const ctaSticker = document.getElementById("ctaSticker");
+      if (ctaArt) {
+        ctaArt.insertAdjacentHTML("beforeend", `<div class="floater">${svg({ label: "Ilustrasi Es Gabin" })}</div>`);
+        const updateCtaFlavor = (idx) => {
+          const item = MENU[idx];
+          applyVars(ctaArt, item);
+          if (ctaSticker) {
+            const rb = item.harga % 1000 === 0 ? `${item.harga / 1000}rb` : rupiah(item.harga);
+            ctaSticker.innerHTML = `${rb}<small>${item.chip.toUpperCase()}</small>`;
+          }
+        };
+        updateCtaFlavor(1);
+        if (!reduced) {
+          let ci = 1;
+          setInterval(() => {
+            ci = (ci + 1) % MENU.length;
+            updateCtaFlavor(ci);
+          }, 2400);
+        }
+      }
+
+      // 4. Kartu menu + efek tilt 3D + embun dingin + stok per varian + crumb burst
+      const grid = document.getElementById("menuGrid");
+
+      function bindMenuCardInteractions() {
+        grid.querySelectorAll(".m-add").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            const idx = Number(btn.dataset.flavorIdx);
+            const f = MENU[idx];
+            if (f && f.stok === 0) {
+              e.preventDefault();
+              return;
+            }
+            if (f && typeof burstCrumbs === "function") {
+              burstCrumbs(e.clientX, e.clientY, f, 16);
+            }
+          });
+        });
+
+        if (finePointer && !reduced) {
+          grid.querySelectorAll(".m-card").forEach((card) => {
+            card.addEventListener("pointermove", (e) => {
+              const r = card.getBoundingClientRect();
+              const x = (e.clientX - r.left) / r.width;
+              const y = (e.clientY - r.top) / r.height;
+              card.classList.add("tilting");
+              card.style.setProperty("--ry", ((x - 0.5) * 16).toFixed(2) + "deg");
+              card.style.setProperty("--rx", ((0.5 - y) * 12).toFixed(2) + "deg");
+              card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+              card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+            });
+            card.addEventListener("pointerleave", () => {
+              card.classList.remove("tilting");
+              card.style.setProperty("--rx", "0deg");
+              card.style.setProperty("--ry", "0deg");
+            });
+          });
+        }
+      }
+
+      window.renderMenuBeranda = function (animasiFlash = false) {
+        const isPoOpen = GABIN.poState ? GABIN.poState.isOpen : true;
+        const alreadyRendered = grid.children.length === MENU.length;
+
+        grid.innerHTML = MENU.map((f, i) => {
+          const habis = typeof f.stok === "number" && f.stok <= 0;
+          let stockHtml = "";
+          if (isPoOpen && typeof f.stok === "number") {
+            if (f.stok <= 0) {
+              stockHtml = `<span class="m-stock-pill is-out">Habis</span>`;
+            } else if (f.stok <= 5) {
+              stockHtml = `<span class="m-stock-pill is-low">🔥 Sisa ${f.stok}</span>`;
+            } else {
+              stockHtml = `<span class="m-stock-pill">Sisa ${f.stok} pcs</span>`;
+            }
+          }
+
+          let ctaHtml = `<a class="m-add" data-flavor-idx="${i}" data-sold-out="false" href="pesan.html?rasa=${encodeURIComponent(f.id)}" aria-label="Pilih ${f.nama}">Pilih ${icon("arrow")}</a>`;
+          if (!isPoOpen) {
+            ctaHtml = `<a class="m-add is-sold-out" data-flavor-idx="${i}" data-sold-out="false" href="pesan.html" aria-label="PO Ditutup">🔒 Tutup</a>`;
+          } else if (habis) {
+            ctaHtml = `<a class="m-add is-sold-out" data-flavor-idx="${i}" data-sold-out="true" href="#menu" aria-label="Stok ${f.nama} Habis">Habis</a>`;
+          }
+
+          return `
+            <div class="m-cell reveal ${alreadyRendered ? "in" : ""}" style="--d:${i * 90}ms">
+              <article class="m-card frost-card ${habis ? "is-sold-out" : ""}" data-flavor-idx="${i}" style="${vars(f)}">
+                <div class="m-glare"></div>
+                <div class="frost-rim" aria-hidden="true"></div>
+                <div class="frost-mist-aura is-card" aria-hidden="true">
+                  <span class="mist-cloud m1"></span>
+                  <span class="mist-cloud m2"></span>
+                </div>
+                <div class="m-top">
+                  <div class="m-top-badges">
+                    <span class="m-tag">${f.tag}</span>
+                    ${stockHtml}
+                  </div>
+                  <span class="m-icon">${icon(f.ikon)}</span>
+                </div>
+                <div class="m-art">${svg({ label: "Ilustrasi " + f.nama, sparkle: false })}</div>
+                <h3 class="m-name">${f.pendek}</h3>
+                <p class="m-desc">${f.deskripsi}</p>
+                <div class="m-foot">
+                  <div>
+                    <span class="m-price-label">Per pcs</span>
+                    <span class="m-price ${animasiFlash ? "gabin-price-updated" : ""}">${rupiah(f.harga)}</span>
+                  </div>
+                  ${ctaHtml}
+                </div>
+              </article>
+            </div>`;
+        }).join("");
+
+        bindMenuCardInteractions();
+      };
+
+      window.renderMenuBeranda(false);
+
+      const dots = document.getElementById("menuDots");
+      dots.innerHTML = MENU.map((_, i) => `<span class="${i === 0 ? "on" : ""}"></span>`).join("");
+      grid.addEventListener("scroll", () => {
+        const cell = grid.querySelector(".m-cell");
+        if (!cell) return;
+        const step = cell.getBoundingClientRect().width + 14;
+        const idx = Math.min(MENU.length - 1, Math.round(grid.scrollLeft / step));
+        dots.querySelectorAll("span").forEach((d, i) => d.classList.toggle("on", i === idx));
+      }, { passive: true });
+
+      reveal(".reveal, .steps");
+
+      const nav = document.getElementById("navbar");
+      const progress = document.getElementById("progress");
+      let ticking = false;
+      function onScroll() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+        nav.classList.toggle("scrolled", y > 16);
+        ticking = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive: true });
+      onScroll();
+    })();
+  </script>
+</body>
+</html>
